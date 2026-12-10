@@ -200,6 +200,11 @@ export const splitThread = (text) =>
 export const isThreadItem = (item) =>
   item?.link_kind === 'thread' || THREAD_SEP.test(item?.text || '');
 
+// 링크 첫 댓글 문구. 블로그 글은 "전문"이지만, hi5games 홍보글은 글의 전문이 아니라 우리 서비스라 문구를 바꾼다.
+// (생성기 threads-gen-run.mjs runPromo 가 본문에서 '내가 만든' 을 밝히고, 여기서는 들어갈 곳만 안내)
+export const linkReplyText = (url) =>
+  /hi5games\.top/i.test(url) ? `여기서 바로 해볼 수 있어 👇\n${url}` : `전문 👇\n${url}`;
+
 // 타래 발행 — 1편(root) → 2편~ 직전 글에 체인 답글 → 링크는 root 첫 댓글.
 // hook-writer 규칙: 외부 링크는 본문 아닌 첫 댓글에(도달 보호).
 export async function publishThread(account, segments, { linkUrl, imageUrl } = {}) {
@@ -217,7 +222,7 @@ export async function publishThread(account, segments, { linkUrl, imageUrl } = {
   }
   if (linkUrl && rootId) {
     try {
-      await publishReply(account, { text: `전문 👇\n${linkUrl}`, replyToId: rootId });
+      await publishReply(account, { text: linkReplyText(linkUrl), replyToId: rootId });
     } catch (e) {
       console.error('thread link reply failed (본문 타래는 정상 발행됨):', e.message);
     }
@@ -265,7 +270,7 @@ export async function publishDraft(account, item) {
     mediaId = await publish(account, { text: item.text, imageUrl: item.image_url });
     if (linkUrl) {
       try {
-        await publishReply(account, { text: `전문 👇\n${linkUrl}`, replyToId: mediaId });
+        await publishReply(account, { text: linkReplyText(linkUrl), replyToId: mediaId });
       } catch (e) {
         console.error('link reply failed (본문은 정상 발행됨):', e.message);
       }
