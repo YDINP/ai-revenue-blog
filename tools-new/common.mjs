@@ -15,6 +15,11 @@ const EXTRA_CSS = `
 .dpc .src{font-size:12.5px;color:var(--dim);margin-top:18px;line-height:1.65}
 .dpc .src a{color:var(--teal)}
 .dpc .frow.one{grid-template-columns:1fr}
+.dpc .grp{font-size:13px;font-weight:800;color:var(--mut);margin:14px 0 6px}
+.dpc ul.rel{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:8px}
+.dpc ul.rel a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;font-size:14px;background:var(--surface)}
+.dpc ul.rel a:hover{border-color:var(--teal)}
+.dpc ul.rel small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
 `;
 
 // port-tools-to-mungge.mjs 와 같은 보정 CSS (Kadence 제목 숨김, WP Dark Mode 플러그인 대응)
@@ -67,7 +72,13 @@ export function faqLd(items) {
 }
 
 // 페이지 본문(.dpc) — vat-calculator 와 같은 구조에서 뉴스레터 CTA(구 lifeflow 소스, 깨진 ingest 함수)만 뺀다
-export function pageBody({ eyebrow, h1pre, h1grad, sub, inputCard, result, content, disc, sources }) {
+// 관련 글·계산기 내부 링크 묶음 — related: [[href, 제목, 설명]]
+export function relatedBlock(related) {
+  if (!related || !related.length) return '';
+  return `<h2>함께 보면 좋은 글·계산기</h2>\n<ul class="rel">${related.map(([h, t, d]) => `<li><a href="${h}">${t}${d ? `<small>${d}</small>` : ''}</a></li>`).join('')}</ul>`;
+}
+
+export function pageBody({ eyebrow, h1pre, h1grad, sub, inputCard, result, content, disc, sources, related }) {
   const src = `<p class="src"><b>근거·기준일</b><br>${sources.map((s) => (s.url ? `${s.t} — <a href="${s.url}" target="_blank" rel="noopener nofollow">${s.url}</a>` : s.t)).join('<br>')}</p>`;
   return `<div class="dpc">
 <div class="wrap">
@@ -78,6 +89,7 @@ ${inputCard}
 ${result}
 <div class="content">
 ${content}
+${relatedBlock(related)}
 </div>
 ${src}
 <p class="disc">${disc}</p>
