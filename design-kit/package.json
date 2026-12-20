@@ -1,0 +1,3 @@
+{ "name": "mungge-design-kit", "private": true, "type": "module",
+  "scripts": { "og": "node og.mjs", "sample": "node build-sample.mjs", "test": "node test.mjs" },
+  "dependencies": { "@napi-rs/canvas": "^1.2.1", "pretendard": "^1.3.9" } }

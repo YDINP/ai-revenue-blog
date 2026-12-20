@@ -1,0 +1,13 @@
+import assert from 'node:assert';
+import { mdBlock } from './patches/md-blocks.mjs';
+import { fixHtml } from './fix-existing.mjs';
+assert.equal(mdBlock('그냥 문단\n둘째 줄'), null);
+assert.equal(mdBlock('- a\n- <strong>b</strong>'), '<ul><li>a</li><li><strong>b</strong></li></ul>');
+assert.equal(mdBlock('앞 문장:\n1. 하나\n2. 둘'), '<p>앞 문장:</p>\n<ol><li>하나</li><li>둘</li></ol>');
+assert.equal(mdBlock('3. 셋'), '<ol start="3"><li>셋</li></ol>');
+assert.equal(mdBlock('# 제목 중복'), '');
+assert.equal(mdBlock('#### 작은 제목\n본문'), '<h4>작은 제목</h4>\n<p>본문</p>');
+assert.equal(mdBlock('2026. 12. 20 기준'), null);
+assert.equal(mdBlock('-5도 날씨'), null);
+assert.equal(fixHtml('<p>&#8211; a<br />\n&#8211; b</p>\n<p>x</p>'), '<ul><li>a</li><li>b</li></ul>\n<p>x</p>');
+console.log('ok');

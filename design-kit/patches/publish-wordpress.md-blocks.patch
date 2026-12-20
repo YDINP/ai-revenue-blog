@@ -1,0 +1,11 @@
+--- a/ai-revenue-blog/scripts/publish-wordpress.mjs
++++ b/ai-revenue-blog/scripts/publish-wordpress.mjs
+@@ 상단 import @@
+ import { renderCharts } from './chart-static.mjs';
++import { mdBlock } from '../design-kit/patches/md-blocks.mjs';
+ import { createRequire } from 'module';
+@@ mdToHtml 의 문단 처리 @@
+     if (/^</.test(p)) return p;                                       // 원시 HTML 블록 그대로
+-    return `<p>${p.replace(/\n/g, '<br>')}</p>`;
++    return mdBlock(p) ?? `<p>${p.replace(/\n/g, '<br>')}</p>`;
+   }).join('\n');
