@@ -6,7 +6,23 @@
 // env: ANTHROPIC_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, CRON_SECRET,
 //      INPUT_ACCOUNT_ID, INPUT_TOPIC, INPUT_COUNT, INPUT_LINKMODE(blog|coupang|mixed)
 
+import { pickKit, SEASON } from '../tools-news/money-rules.mjs';
+
 const CLAUDE_MODEL = 'claude-haiku-4-5-20251001';
+
+// 소개할 글 고르기: 최신순 대신 «수익 연결이 있는 글» 우선.
+// 12/19 실측: 숫자·목록형 제목(«회계·재무 자격증 TOP5») 한 편이 Threads 경유 122회 읽힘.
+function rankForRevenue(posts, month = new Date().getMonth() + 1) {
+  const focus = new Set(SEASON[month]?.focus || []);
+  return posts.map((p, i) => {
+    const kit = pickKit(p.title);
+    let s = -i * 0.1;                                    // 같은 점수면 최신 우선
+    if (kit?.calcs.length) s += 3;                       // 계산기로 이어지는 글
+    if (kit && focus.has(kit.rule)) s += 2;              // 이번 달 시즌 주제
+    if (/TOP\s*\d|\d+\s*가지|\d+선|총정리|비교/i.test(p.title)) s += 2; // 목록·숫자형
+    return { ...p, kit, s };
+  }).sort((a, b) => b.s - a.s);
+}
 const SITE = 'https://ai-revenue-blog.vercel.app';
 // 프로젝트 공개 URL 고정. ⚠️ GH secret SUPABASE_URL은 죽은 옛 프로젝트(mkatz…)를
 // 가리켜 신뢰 불가 → 라이브 프로젝트 URL 하드코딩(service_role 키가 이 프로젝트 소속).
@@ -32,8 +48,9 @@ const coupangUrl = (kw) => {
 };
 
 const HOOK_RULES = `너는 Threads(메타 스레드) 바이럴 카피라이터다. 아래 규칙을 반드시 지켜라.
-- 첫 줄(훅)이 90%다. 첫 줄은 10단어 이하, 스크롤을 멈추게 하라.
-- 훅 공식(택1~2): 반직관 진실 / 구체적 숫자 / 손실회피 / 빌린 권위 / 정면 질문 / 비밀·폭로 / before→after / 오류 지적.
+- 첫 줄(훅)이 90%다. 첫 줄은 10단어 이하, 검색어가 되는 주제어(제도·시험·상품 이름)를 맨 앞에 둔다.
+- 훅 틀(택1): "{주제어}, 순서 잘못 잡으면 {잃는 것}만 날려" / "{주제어}, 다들 {값} 정확히 알아?" / "{주제어}, {흔한 대처}만 하면 끝일까?" / "{주제어}, 다 같은 {날짜·조건}인 게 아니야"
+- 원고에 여러 이름(시험·제도·상품군)이 있으면 한 줄에 나열하되, 고르는 법·답은 링크 안에 남긴다.
 - 말투: 완전 반말 + '스친 커뮤니티체'. 독자를 '스친들/다들'로 부른다. 관찰형(~하더라/~던데) + 질문. 존댓말(~요/~죠) 금지, 건조체(~함/~있음) 금지.
 - 구조: 훅 1줄 → 전개 2~4줄(한 줄 한 호흡, 줄바꿈 여백) → 마지막 줄은 반드시 '댓글 유도 CTA'(질문/의견 요청).
 - 본문에 URL·링크 절대 넣지 마라(링크는 시스템이 첫 댓글에 따로 붙인다).
@@ -138,7 +155,7 @@ async function main() {
 
   // 링크 모드별 소재 준비
   const useCoupang = linkMode === 'coupang';
-  const posts = !useCoupang && cfg.site ? await fetchRecentPosts(cfg.site, count) : [];
+  const posts = !useCoupang && cfg.site ? rankForRevenue(await fetchRecentPosts(cfg.site, count * 5)).slice(0, count) : [];
 
   let prompt;
   if (useCoupang || (linkMode === 'mixed')) {
@@ -157,6 +174,8 @@ JSON 배열로만 출력. 각 원소:
 {"text":"<훅+전개+댓글CTA, 줄바꿈 포함>", "keyword":"<쿠팡 검색어(상품명, 한국어)>"}`;
     const arr = extractJson(await claude(prompt));
     for (const d of arr.slice(0, count)) {
+      // 금융·세금·대출 키워드로 쿠팡 링크를 만들지 않는다(money-rules finance 규칙)
+      if (pickKit(d.keyword || '')?.coupangBlocked) { console.log(`[threads-gen] 쿠팡 제외(금융 주제): ${d.keyword}`); continue; }
       drafts.push({ text: d.text, link_url: coupangUrl(d.keyword || topic), link_kind: 'coupang', source_slug: null });
     }
   } else if (posts.length) {
@@ -167,7 +186,12 @@ JSON 배열로만 출력. 각 원소:
 
 아래 블로그 글 각각을 소개하는 Threads 포스트를 만들어라(글 1개당 포스트 1개). 링크는 넣지 말 것.
 글 목록:
-${posts.map((p, i) => `${i + 1}. ${p.title}`).join('\n')}
+${posts.map((p, i) => `${i + 1}. ${p.title}${p.kit?.calcs.length ? ` (글 안에 «${p.kit.calcs[0].name}» 있음)` : ''}`).join('\n')}
+
+추가 규칙:
+- 훅은 숫자·목록형을 우선(«○○ TOP5», «3가지만 보면 됨»). 글에 실제로 있는 숫자만 쓴다.
+- 계산기가 있는 글은 마지막 줄 CTA 앞에 "내 숫자 넣어보는 계산기 댓글 링크에 있음" 같은 한 줄을 둬도 된다(링크 자체는 넣지 말 것).
+- 금융·세금 글에서 상품·투자 권유 금지.
 
 JSON 배열로만 출력(글 순서와 동일). 각 원소:
 {"text":"<훅+전개+댓글CTA, 줄바꿈 포함>"}`;

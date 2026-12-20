@@ -325,7 +325,7 @@ export function nextGoldenSlotUtc() {
   const KST = 9 * 3600 * 1000;
   const kstNow = new Date(now + KST);
   const y = kstNow.getUTCFullYear(), mo = kstNow.getUTCMonth(), d = kstNow.getUTCDate();
-  const slots = [8, 23];
+  const slots = [7, 12, 21]; // KST. 12/20 시험안: 출근·점심·저녁, 2주 뒤 조회수로 다시 고른다
   for (let addDay = 0; addDay < 2; addDay++) {
     for (const h of slots) {
       const kstMs = Date.UTC(y, mo, d + addDay, h, 0, 0);
@@ -353,7 +353,7 @@ export async function nextFreeGoldenSlotUtc(accountId) {
   const KST = 9 * 3600 * 1000;
   const kstNow = new Date(now + KST);
   const y = kstNow.getUTCFullYear(), mo = kstNow.getUTCMonth(), d = kstNow.getUTCDate();
-  const slots = [8, 23];
+  const slots = [7, 12, 21]; // KST. 12/20 시험안: 출근·점심·저녁, 2주 뒤 조회수로 다시 고른다
   for (let addDay = 0; addDay < 30; addDay++) {
     for (const h of slots) {
       const utcMs = Date.UTC(y, mo, d + addDay, h, 0, 0) - KST;

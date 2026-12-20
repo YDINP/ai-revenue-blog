@@ -159,12 +159,14 @@ async function finalizePublish(token, creationId) {
 }
 
 // ── 발행 (2단계: 컨테이너 생성 → 게시) ──
-export async function publish(account, { text, imageUrl }) {
+export async function publish(account, { text, imageUrl, topicTag }) {
   const token = account.access_token;
   const create = new URL(`${GRAPH_V}/${UID}/threads`);
   create.searchParams.set('media_type', imageUrl ? 'IMAGE' : 'TEXT');
   if (text) create.searchParams.set('text', text);
   if (imageUrl) create.searchParams.set('image_url', imageUrl);
+  // 주제 태그는 글당 1개. 팔로워 밖 사람에게 글의 주제를 알려 주는 값이다(Meta Threads API topic_tag).
+  if (topicTag) create.searchParams.set('topic_tag', topicTag);
   create.searchParams.set('access_token', token);
   const cRes = await fetch(create, { method: 'POST' });
   const cJson = await cRes.json();
@@ -256,6 +258,23 @@ export function withUtm(raw, queueId) {
   }
 }
 
+// 링크 슬러그의 카테고리 → 주제 태그. 못 가르면 태그 없이 올린다.
+// (태그 금지 문자 . & 는 쓰지 않는다)
+const TAG_BY_CAT = { finance: '재테크', education: '자격증', lifestyle: '생활꿀팁', health: '건강', travel: '여행', ai: 'AI', dev: '개발', review: '리뷰', game: '게임' };
+export function topicTagFor(linkUrl) {
+  if (/hi5games\.top/i.test(linkUrl || '')) return '게임';
+  const m = String(linkUrl || '').match(/\/\d{4}-\d{2}-\d{2}-([a-z]+)-/);
+  return (m && TAG_BY_CAT[m[1]]) || null;
+}
+
+// 발행 전 선점 — 크론이 겹쳐 돌아도 같은 글이 두 번 나가지 않게, status 가 그대로일 때만 'publishing' 으로 바꾼다.
+export async function claimQueue(id, fromStatus) {
+  const r = await sb(`threads_queue?id=eq.${id}&status=eq.${fromStatus}`, {
+    method: 'PATCH', body: { status: 'publishing' }, prefer: 'return=representation',
+  });
+  return Array.isArray(r) && r.length === 1;
+}
+
 // 큐 항목 발행 오케스트레이션 — 타래면 체인 발행, 아니면 단일 글.
 // (본문 → 링크는 첫 댓글 자답 → 기록)
 export async function publishDraft(account, item) {
@@ -267,7 +286,7 @@ export async function publishDraft(account, item) {
       imageUrl: item.image_url,
     });
   } else {
-    mediaId = await publish(account, { text: item.text, imageUrl: item.image_url });
+    mediaId = await publish(account, { text: item.text, imageUrl: item.image_url, topicTag: topicTagFor(item.link_url) });
     if (linkUrl) {
       try {
         await publishReply(account, { text: linkReplyText(linkUrl), replyToId: mediaId });

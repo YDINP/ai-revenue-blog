@@ -7,7 +7,7 @@
 // Hobby 서버리스 함수 12/12 만석이라 답글 전용 엔드포인트를 새로 못 만든다 → 쿼리 파라미터로 분기.
 import { sendToAdminThreads as sendToAdmin, tgThreads as tg, escapeHtml } from './_shared.js';
 import {
-  sb, getAccounts, publishDraft, refreshLongLived, updateAccount,
+  sb, getAccounts, publishDraft, claimQueue, refreshLongLived, updateAccount,
   getInsights, publishedCount24h,
   getReplies, insertReply, replyExists, draftReply, getMyRecentMedia,
   autoRepliesSent24h, pendingRepliesForRoot, getMyUsername, myAnsweredCommentIds,
@@ -71,6 +71,7 @@ export default async function handler(req, res) {
     for (const row of due) {
       const acct = (await sb(`threads_accounts?id=eq.${row.account_id}&limit=1`))[0];
       if (!acct?.access_token) continue;
+      if (!(await claimQueue(row.id, 'scheduled'))) continue;
       try { await publishDraft(acct, row); log.scheduled++; note(row); }
       catch (e) { await sb(`threads_queue?id=eq.${row.id}`, { method: 'PATCH', body: { status: 'failed', error: e.message } }); log.errors.push(`sched#${row.id}:${e.message}`); }
     }
@@ -83,6 +84,7 @@ export default async function handler(req, res) {
       if ((await publishedCount24h(a.id)) >= AUTO_DAILY_CAP) continue;
       const drafts = await sb(`threads_queue?status=eq.draft&account_id=eq.${a.id}&select=*&order=id&limit=1`);
       if (!drafts.length) continue;
+      if (!(await claimQueue(drafts[0].id, 'draft'))) continue;
       try { await publishDraft(a, drafts[0]); log.auto++; note(drafts[0]); }
       catch (e) { await sb(`threads_queue?id=eq.${drafts[0].id}`, { method: 'PATCH', body: { status: 'failed', error: e.message } }); log.errors.push(`auto#${drafts[0].id}:${e.message}`); }
     }

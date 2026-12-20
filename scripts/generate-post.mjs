@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { autoPublishToWP } from "./wp-autopublish.mjs";
+import { pickKit, appendMoneyBlock, SEASON } from "../tools-news/money-rules.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -416,11 +417,20 @@ ${citableSources.map((s) => `  - [${s.title}](${s.url})`).join('\n')}` : `- 인�
 ${allPosts.slice(-20).map(p => `- "${p.title}" → /blog/${p.slug}/`).join('\n')}
 ` : '';
 
+  // 주제에 맞는 계산기가 있으면 본문에서 1번만 자연스럽게 가리키게 한다(링크 블록은 코드가 끝에 붙인다).
+  const kitHint = pickKit(keyword, searchTerm);
+  const toolInstruction = kitHint?.calcs?.length ? `
+**계산기 연결(필수)**: 이 사이트에는 아래 계산기가 있습니다. 독자가 자기 숫자를 넣어 볼 만한 단락에서
+**딱 한 번** "[${kitHint.calcs[0].name}](${kitHint.calcs[0].url})로 바로 계산해 볼 수 있습니다"처럼 연결하세요.
+계산 결과 수치를 본문에 지어내지 마세요(예시 계산은 입력값을 밝힐 때만).
+${kitHint.coupangBlocked ? '이 글은 금융·세금 주제이므로 상품·금융상품 추천 문장을 넣지 마세요.\n' : ''}` : '';
+  const seasonInstruction = SEASON[now.getMonth() + 1] ? `\n이번 달 독자 관심사(참고만, 억지로 넣지 말 것): ${SEASON[now.getMonth() + 1].note}\n` : '';
+
   const prompt = `당신은 한국어 기술 블로그 전문 작가입니다. 아래 주제로 SEO 최적화된 블로그 포스트를 작성하세요.
 
 카테고리: ${categoryName}
 키워드: ${keyword}
-${dupeGuard}${engagingInstruction}${revenueInstruction}${internalLinkInstruction}
+${dupeGuard}${engagingInstruction}${revenue && !kitHint?.coupangBlocked && !/finance/i.test(categoryName) ? revenueInstruction : ''}${toolInstruction}${seasonInstruction}${internalLinkInstruction}
 **최우선 원칙 — 최신 데이터 기반 작성 (정보 신뢰도가 핵심)**:
 - 오늘은 ${dateStr}입니다. 이 시점 기준 실제 존재하는 제품, 서비스, 벤치마크 수치만 사용
 - 허구의 수치나 제품명을 만들어내지 말 것. 확실하지 않으면 "공식 발표 예정" 등으로 표기
@@ -713,12 +723,12 @@ function fixChartLabels(md) {
 function selectCoupangLinks(coupangData, categoryKey, body = '') {
   const links = coupangData[categoryKey];
   if (!links || links.length === 0) return [];
-  const hay = String(body).replace(/s+/g, ' ');
+  const hay = String(body).replace(/\s+/g, ' ');
   if (!hay) return [];
   const keysOf = (title) => {
     const t = String(title || '').trim();
     if (!t) return [];
-    const ko = t.split(/s+/).filter((w) => /[가-힣]{2,}/.test(w) && !/d/.test(w));
+    const ko = t.split(/\s+/).filter((w) => /[가-힣]{2,}/.test(w) && !/\d/.test(w));
     const keys = [t, ko.join(' ')];
     if (ko.length) keys.push(ko.slice().sort((a, b) => b.length - a.length)[0]);
     return [...new Set(keys.filter((k) => k && k.length >= 2))];
@@ -755,7 +765,7 @@ function appendAiDisclosure(body) {
 }
 /* AI-DISCLOSURE:END */
 
-function buildMarkdownFile(post, category, heroImage, coupangLinks, date) {
+function buildMarkdownFile(post, category, heroImage, coupangLinks, date, kit = null) {
   const slug = post.slug || toSlug(post.title);
   const filename = `${date}-${category.toLowerCase()}-${slug}.md`;
 
@@ -794,7 +804,7 @@ ${coupangYaml}${faqYaml}---`;
 
   const content = `${frontmatter}
 
-${appendAiDisclosure(post.content)}
+${appendAiDisclosure(appendMoneyBlock(post.content, kit))}
 `;
 
   return { filename, slug, content };
@@ -953,8 +963,13 @@ async function main() {
 
       // Select coupang links
       const categoryKey = categoryName.toLowerCase();
-      const coupangLinks = revenue ? selectCoupangLinks(coupangData, categoryKey, post.content || post.body || '') : [];
+      // 수익 블록: 제목·키워드 기준 규칙(tools-news/money-rules.mjs). 금융·세금 주제는 쿠팡 카드도 끈다.
+      const kit = pickKit(post.title, keyword, post.content || '');
+      const financePost = categoryKey === 'finance' || !!kit?.coupangBlocked;
+      if (kit && financePost) { kit.coupang = []; kit.coupangBlocked = true; }
+      const coupangLinks = revenue && !financePost ? selectCoupangLinks(coupangData, categoryKey, post.content || post.body || '') : [];
       console.log(`[Coupang] Selected ${coupangLinks.length} product links`);
+      console.log(`[Money] rule=${kit?.rule || '-'} calcs=${kit?.calcs.length || 0} coupangSearch=${kit?.coupangBlocked ? 'blocked' : kit?.coupang.length || 0}`);
 
       // Assemble markdown file
       const { filename, slug, content } = buildMarkdownFile(
@@ -962,7 +977,8 @@ async function main() {
         categoryName,
         heroImage,
         coupangLinks,
-        today
+        today,
+        kit
       );
 
       // Write file

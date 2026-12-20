@@ -163,10 +163,10 @@ export function revenueKit(rule, text = '') {
 // 멱등 표시: class="mg-money". 이미 있으면 다시 붙이지 않는다.
 export function pickKit(...texts) {
   const text = texts.filter(Boolean).join(' ');
-  const hits = matchRules(text);
-  if (!hits.length) return null;
-  // 제목·키워드에 걸린 규칙을 우선(본문 곁다리 매칭 방지)
+  // 제목·키워드(앞 두 인자)에 걸린 규칙만 쓴다. 본문은 coupangIf 판단에만 쓴다(곁다리 매칭 방지).
   const head = texts.slice(0, 2).filter(Boolean).join(' ');
+  const hits = matchRules(head);
+  if (!hits.length) return null;
   // 여러 규칙이 걸리면 제목에서 가장 앞에 나온 주제(«연금저축… 세액공제»는 연금)
   const pos = (r) => { const m = r.re.exec(head); return m ? m.index : Infinity; };
   const rule = [...hits].sort((x, y) => pos(x) - pos(y))[0];
@@ -175,7 +175,7 @@ export function pickKit(...texts) {
 
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function moneyBlockHtml(kit, { newsletterHref = '#mg-newsletter' } = {}) {
+export function moneyBlockHtml(kit) {
   if (!kit) return '';
   const parts = [];
   if (kit.calcs.length) {
@@ -187,12 +187,13 @@ export function moneyBlockHtml(kit, { newsletterHref = '#mg-newsletter' } = {}) 
     parts.push(`<ul class="mg-money">${kit.coupang.slice(0, 2).map((c) => `<li><a href="${c.url}" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 «${escHtml(c.kw)}» 검색 결과 보기</a></li>`).join('')}</ul>`);
     parts.push(`<p class="mg-money" style="font-size:0.85em;opacity:0.7;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`);
   }
-  parts.push(`<p class="mg-money mg-money-nl" style="margin-top:1.5rem;">제도·요금이 바뀌면 정리해서 알려드려요. <a href="${newsletterHref}">뭉게 뉴스레터 무료 구독</a></p>`);
+  // 구독 칸은 사이트 스크립트가 본문 맨 끝에 붙인다(.mg-sub). 링크 없이 그 칸을 가리키기만 한다.
+  parts.push(`<p class="mg-money mg-money-nl" style="margin-top:1.5rem;">제도·요금이 바뀌면 정리해서 알려드려요. 글 아래 칸에 이메일을 남기면 뭉게 뉴스레터를 무료로 보내드려요.</p>`);
   return parts.join('\n');
 }
 
-export function appendMoneyBlock(body, kit, opts) {
+export function appendMoneyBlock(body, kit) {
   const s = String(body ?? '');
   if (!kit || s.includes('class="mg-money')) return s;
-  return `${s.replace(/\s+$/, '')}\n\n${moneyBlockHtml(kit, opts)}\n`;
+  return `${s.replace(/\s+$/, '')}\n\n${moneyBlockHtml(kit)}\n`;
 }
