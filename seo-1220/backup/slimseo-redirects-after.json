@@ -1,0 +1,712 @@
+[
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-24-finance-national-employment-support-2026-conditions-application-benefits",
+  "to": "2026-09-09-finance-national-employment-support-2026-reform-k-youth-guarantee/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27596806915"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-23-finance-labor-incentive-2026-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27596782d6e"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-16-finance-deposit-interest-after-tax-real-return-2026",
+  "to": "2026-12-04-finance-fixed-deposit-interest-after-tax-calculation-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275967074dd"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-finance-government-subsidy-2026-h2",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27596675e2c"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-finance-youth-future-savings-2026-guide",
+  "to": "2026-10-23-finance-youth-tomorrow-savings-account-2026-conditions-application-support/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275965f0a3e"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-02-20-ai-prompt-engineering-practical-tips-2026-efficiency-triple",
+  "to": "2026-12-18-ai-prompt-engineering-certification-guide-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759657609f"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-20-finance-real-estate-contract-review-checklist",
+  "to": "2026-08-08-finance-jeonse-deposit-guarantee-insurance-2026-changes/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27596507594"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-02-14-ai-claude-ai-usage-guide-2026",
+  "to": "2026-08-20-ai-claude-code-usage-limits-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759647ee63"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-20-ai-korea-ai-basic-law-watermark-creator-guide-2026",
+  "to": "category/%ED%85%8C%ED%81%AC%C2%B7%EA%B0%9C%EB%B0%9C/ai/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275964037f5"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-09-10-finance-business-loan-2026-eligibility-limit-rate-application",
+  "to": "2026-09-29-finance-inclusive-loan-2026-conditions-limit-rate-application-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759637336d"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-21-ai-qwen-3-8-max-2-4t-alibaba-2026",
+  "to": "category/%ED%85%8C%ED%81%AC%C2%B7%EA%B0%9C%EB%B0%9C/ai/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275962e03de"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-08-28-ai-nvidia-hugging-face-acquisition-2026",
+  "to": "2026-11-24-ai-jensen-huang-return-nvidia-stock-impact-2026-11/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27596266ac8"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-20-ai-kimi-k3-open-source-2-8t-2026",
+  "to": "2026-10-16-ai-opencode-2-0-open-source-ai-coding-agent-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275961e711e"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-review-office-gaming-chair-recommendation-2026",
+  "to": "2026-07-12-review-desk-setup-monitor-arm-usb-c-hub-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275961698c3"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-06-game-ai-game-asset-tools-comparison-2026-midjourney-scenario-layer",
+  "to": "2026-07-15-game-free-game-assets-tools-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275960d8197"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-dev-astro-blog-build-guide-2026",
+  "to": "category/%ED%85%8C%ED%81%AC%C2%B7%EA%B0%9C%EB%B0%9C/dev/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759606a689"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-25-dev-vibe-coding-complete-guide-2026",
+  "to": "2026-11-15-dev-lovable-vibe-coding-app-security-checklist-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595fe5798"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-health-summer-air-conditioning-sickness-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/health/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595f7932c"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-26-finance-health-insurance-2026-premium-benefits-application-guide",
+  "to": "2026-11-19-finance-health-insurance-premium-2026-dependent-criteria-lookup-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595f16917"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-09-iphone-18-spec-rumor-a20-foldable",
+  "to": "category/%ED%85%8C%ED%81%AC%C2%B7%EA%B0%9C%EB%B0%9C/review/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595ea4ffc"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-03-30-review-2026-wireless-keyboard-mouse-combo-ergonomic-guide-office-workers",
+  "to": "2026-07-14-review-mechanical-keyboard-recommendation-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595e362f6"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-ai-llm-as-judge-evaluation-guide-2026",
+  "to": "category/%ED%85%8C%ED%81%AC%C2%B7%EA%B0%9C%EB%B0%9C/ai/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595db3035"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-07-ai-vibe-coding-beginner-guide-2026",
+  "to": "2026-11-15-dev-lovable-vibe-coding-app-security-checklist-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595d3de06"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-06-lifestyle-experience-over-ownership-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595cbc208"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-16-health-autumn-allergy-rhinitis-prevention-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/health/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595c4c89e"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-25-lifestyle-small-business-policy-fund-2026-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595bc584c"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-finance-year-end-tax-early-preparation-2026",
+  "to": "2026-10-03-finance-tax-credit-2026-year-end-settlement-items-conditions-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595b4e273"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-22-finance-kosdaq-delisting-risk-guide-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595abaf1a"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-lifestyle-rainy-season-dehumidify-mold-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27595a38d59"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-23-finance-4-insurance-real-pay-2026",
+  "to": "tools/salary-calculator/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275959a59e6"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "hokkaido-furano-summer-lavender-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/travel/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759591cd8e"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-06-education-ai-productivity-after-work",
+  "to": "2026-11-30-ai-ai-side-hustle-after-work-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759588aff8"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-16-finance-chuseok-bonus-money-management-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759580b02d"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-finance-savings-deposit-rates-2026-h2",
+  "to": "2026-12-16-finance-deposit-vs-savings-real-interest-comparison-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759577c7b8"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-dev-ship-ios-mac-apps-without-xcode-2026",
+  "to": "category/%ED%85%8C%ED%81%AC%C2%B7%EA%B0%9C%EB%B0%9C/dev/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275956f1ec9"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-lifestyle-worldcup-2026-broadcast-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759566b304"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-13-finance-property-tax-july-2026-card-payment-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275955bba5d"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-08-finance-tax-saving-accounts-isa-pension-irp",
+  "to": "2026-12-10-finance-pension-savings-fund-guide-2026-how-to-choose/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759552fe03"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-08-health-heatwave-health-management-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/health/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759543fac5"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-finance-youth-leap-account-2026-guide",
+  "to": "2026-10-23-finance-youth-tomorrow-savings-account-2026-conditions-application-support/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275952b5a4b"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-finance-stock-tax-saving-guide-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759510c8ea"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-11-health-summer-food-poisoning-prevention",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/health/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275950908e9"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-finance-consumption-coupon-2026-expiry-guide",
+  "to": "2026-08-13-finance-disaster-relief-fund-2026-eligibility-application-payment/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275950277d5"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-07-travel-budget-domestic-summer-vacation-guide",
+  "to": "2026-07-15-travel-summer-budget-overseas-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594fa754a"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-12-lifestyle-electricity-bill-support-2026-summer",
+  "to": "tools/electricity-bill-calculator/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594f39cd3"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-21-lifestyle-pet-summer-heat-care",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594ebd61b"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-06-finance-diversified-investment-side-income",
+  "to": "2026-07-14-ai-side-income-systems-2026-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594e3ac12"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-05-finance-2026-wealth-megatrends-5",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594dc1726"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-07-health-tropical-night-sleep-disorder-sleeptech",
+  "to": "2026-02-25-health-2026-sleep-improvement-scientific-lifestyle-habits-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594d3c965"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-11-health-air-conditioning-sickness-electricity-bill",
+  "to": "tools/electricity-bill-calculator/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594c9baae"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-lifestyle-summer-camping-gear-checklist-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594c19bdd"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-24-ai-chatgpt-plus-subscription-annual-vs-monthly-roi-2026",
+  "to": "2026-12-15-ai-chatgpt-plus-vs-pro-plans-december-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594b891dc"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-education-professional-self-development-routine-2026",
+  "to": "2026-03-23-education-2026-self-development-books-top-12-life-changing-must-read-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594ae2f4b"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-06-health-healthy-pleasure-diet-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/health/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594a60e91"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-19-lifestyle-sambok-jungbok-boyangsik-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275949a4c01"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-13-health-heatwave-major-warning-2026-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/health/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594924b4c"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-11-travel-vietnam-danang-nhatrang-phuquoc-summer-2026",
+  "to": "2026-07-15-travel-summer-budget-overseas-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759487c24f"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-07-finance-etf-investment-beginners-leverage",
+  "to": "2026-12-14-lifestyle-dividend-stocks-2026-how-to-pick-etf-guide/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275947f2d18"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-lifestyle-homecation-setup-items-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594781955"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-education-certificates-2026-h2",
+  "to": "2026-07-14-education-accounting-finance-certificates-top5-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594707f1b"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-20-finance-2027-minimum-wage-10700-real-pay",
+  "to": "tools/hourly-wage-calculator/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759466ed9b"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-15-travel-august-domestic-vacation-2026",
+  "to": "2026-07-13-travel-gangneung-sokcho-1night2days-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275945dbd7c"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-07-education-top-certificates-2026-career",
+  "to": "2026-07-14-education-accounting-finance-certificates-top5-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759455d91f"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-education-private-education-cost-saving-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/education/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275944b8c77"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-11-lifestyle-cooling-appliances-fan-dehumidifier-2026",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594441555"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-08-travel-summer-domestic-destinations-2026-top7",
+  "to": "2026-02-23-travel-korea-hidden-gems-travel-guide-2026-top-10-photo-spots/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275943aa216"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-06-travel-summer-valley-water-activity-guide",
+  "to": "2026-07-12-travel-korea-waterpark-2026-top-comparison/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759431d05d"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-14-finance-productive-finance-isa-2026-guide",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/finance/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275942834f1"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-20-travel-yen-low-japan-exchange-timing-2026",
+  "to": "2026-02-06-japan-travel-budget-guide-2026/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b275941e1094"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-20-lifestyle-climate-card-last-recharge-2026",
+  "to": "2026-10-04-finance-climate-card-2026-price-postpaid-end-climate-pass-switch/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b27594162625"
+ },
+ {
+  "type": 301,
+  "condition": "exact-match",
+  "from": "2026-07-18-lifestyle-movie-discount-coupon-6000won-2026-2nd",
+  "to": "category/%EC%83%9D%ED%99%9C%C2%B7%EC%9E%AC%ED%85%8C%ED%81%AC/lifestyle/",
+  "note": "i4-1220",
+  "enable": 1,
+  "ignoreParameters": 1,
+  "id": "6b2759365674f"
+ }
+]

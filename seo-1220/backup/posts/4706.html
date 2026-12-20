@@ -1,0 +1,41 @@
+<!-- mg-fix-1220:md -->
+<div class="mg-tldr"><span class="mg-tldr-badge">📌 핵심 요약</span><span class="mg-tldr-text">2026년 11월 17일 공개된 GPT-6.2 Astra·Sol, 무엇이 다를까요? 보도된 성능·가격 변화 4가지와 Pro 모드의 정체, 용도별 선택 기준 3가지를 정리했습니다. 도입 전에 지금 비교해 보세요.</span></div>
+<h2>GPT-6.2 Astra·Sol, 2026년 11월 17일에 나왔다</h2>
+<p>OpenAI가 2026년 11월 17일 <strong>GPT-6.2 Astra</strong>와 <strong>GPT-6.2 Sol</strong>을 함께 공개했습니다. Netlify 변경 로그에도 같은 날짜로 두 모델이 AI Gateway와 Agent Runners에 추가됐다고 올라와 있습니다. API 모델 ID는 각각 <code>gpt-6.2-astra</code>, <code>gpt-6.2-sol</code>입니다.</p>
+<h2>이번 업데이트에서 보도된 변화 4가지</h2>
+<p>아래 내용은 출시 당일 나온 국내외 보도의 <strong>제목</strong>에서 확인되는 것들입니다. 기사 본문은 확보하지 못했기 때문에 구체적인 요금과 수치는 OpenAI 공식 문서에서 다시 확인해야 합니다.</p>
+<h3>1. 같은 작업을 더 적은 토큰으로</h3>
+GeekNews(2026년 11월 17일)는 "더 적은 토큰으로 전문 업무와 코딩 성능 개선"이라는 제목으로 이 소식을 전했습니다. 토큰 사용이 줄면 단가가 그대로여도 작업당 비용이 내려갑니다.
+<h3>2. Astra API 요금 인하 보도</h3>
+AI타임스와 AI 매터스(둘 다 2026년 11월 17일)가 제목에 "아스트라 API 20% 인하"를 넣었습니다. 서로 다른 두 매체가 같은 수치를 썼지만 <strong>공식 요금표에서 확인하기 전까지는 보도 기준 수치</strong>로 봐야 합니다.
+<h3>3. ChatGPT 적용 범위</h3>
+ChatGPT에서 두 모델이 어느 메뉴와 플랜에 적용되는지는 공식 안내를 확인하세요.
+<h3>4. Astra Pro에 대한 분석</h3>
+OrcaRouter는 "GPT-6.2 Astra Pro vs GPT-6 Astra: 요금은 덜 부과하고 말은 더 하는 후속 모델"이라는 제목의 비교 글을 냈습니다. 같은 매체는 Astra와 Sol 중 한쪽에서 성능이 떨어졌다는 분석도 냈습니다. 어느 쪽인지, 어떤 지표인지는 제목만으로 알 수 없어서 여기서는 단정하지 않습니다.
+<h2>벤치마크 수치는 어디서 봐야 하나</h2>
+<p>이 글을 쓰는 시점(2026년 11월 18일)에 SWE-bench나 Terminal-Bench 점수를 <strong>원자료로 확인할 수 있는 출처를 확보하지 못했습니다</strong>. 그래서 점수 비교표는 넣지 않았습니다. 대신 OpenAI API 문서의 Models 페이지와 "Using GPT-6.2" 가이드에서 공식 수치를 직접 확인하는 방법을 권합니다. 커뮤니티에 도는 트윗 속 수치는 원자료가 아닙니다.</p>
+<mark>벤치마크 점수보다 내 작업 한 건에 드는 토큰과 비용을 먼저 재 보는 편이 실제 선택에 더 도움이 됩니다.</mark>
+<h2>어떤 경로로 쓰는 게 맞나: 용도별 비교</h2>
+<table><thead><tr><th>이용 경로</th><th>쓸 수 있는 모델</th><th>장점</th><th>주의점</th><th>추천 대상</th></tr></thead><tbody><tr><td>ChatGPT 구독</td><td>공식 안내로 적용 여부 확인 필요</td><td>설치·키 관리 없음</td><td>플랜별 적용 범위 확인 필요</td><td>문서·코딩 업무를 바로 해야 하는 개인·팀</td></tr><tr><td>OpenAI API 직접 호출</td><td><code>gpt-6.2-astra</code>, <code>gpt-6.2-sol</code></td><td>모델·추론 강도 세밀 제어</td><td>키 관리, 사용량 과금</td><td>자체 서비스에 붙이는 개발자</td></tr><tr><td>Netlify AI Gateway</td><td><code>gpt-6.2-astra</code>, <code>gpt-6.2-sol</code></td><td>API 키·인증 설정 없이 OpenAI SDK 사용</td><td>Netlify 배포 환경 전제</td><td>Netlify로 웹앱을 운영하는 팀</td></tr></tbody></table>
+<h3>ChatGPT 구독이 맞는 경우</h3>
+코드를 짜지 않고 보고서 작성이나 리서치, 반복 업무 자동화에 쓰려면 구독이 가장 간단합니다. 결제 전에 내 플랜에서 6.2가 열려 있는지부터 확인하세요.
+<h3>OpenAI API가 맞는 경우</h3>
+챗봇이나 문서 요약 기능을 서비스에 넣는다면 API가 기본입니다. Astra 요금 인하 보도가 맞다면 기존 6.x 기반 서비스는 모델 ID만 바꿔도 비용이 내려갈 수 있습니다. 다만 토큰 사용량이 줄었는지, 답변이 오히려 길어졌는지는 자기 프롬프트로 직접 측정해야 합니다.
+<h3>Netlify AI Gateway가 맞는 경우</h3>
+Netlify 공식 변경 로그를 보면 Netlify Functions 안에서 OpenAI SDK를 그대로 쓰고, API 키와 인증은 AI Gateway가 알아서 처리합니다. Scheduled·Background·Edge Functions에서도 쓸 수 있고 캐싱과 rate limiting도 함께 붙습니다. 이미 Netlify에 배포하고 있다면 키 유출 위험을 줄이는 가성비 좋은 경로입니다. 무료 플랜 범위와 할인 조건은 Netlify 요금 페이지에서 확인하세요.
+<h2>도입 전 체크리스트</h2>
+<ul><li>기존 모델로 처리하던 대표 작업 10건을 골라 6.2로 토큰 수와 결과를 비교한다</li><li>Pro를 썼을 때 늘어나는 비용과 품질 차이를 따로 기록한다</li><li>공식 요금표에서 Astra 인하 폭을 확인하고 월 예상 비용을 다시 계산한다</li><li>이미지 입력을 쓴다면 OpenAI의 Images and vision 가이드에 있는 이미지 입력 비용 계산기로 비용을 따로 잡는다</li></ul>
+<h2>결론: 가장 추천하는 선택</h2>
+<strong>이미 서비스를 운영하는 개발자에게는 OpenAI API로 <code>gpt-6.2-astra</code>부터 시험해 보는 것을 가장 추천합니다.</strong> 요금 인하 보도가 Astra 쪽에 집중돼 있어서 비용 절감 효과를 가장 먼저 확인할 수 있기 때문입니다. Netlify에 배포 중이라면 같은 모델을 AI Gateway로 붙이는 편이 설정이 가장 적습니다. 코드 없이 쓰는 사람이라면 ChatGPT 구독에서 6.2 적용 여부를 확인하는 것으로 충분합니다.
+<mark>요금과 벤치마크는 출시 직후라 계속 바뀌니, 결정은 공식 문서의 숫자로 하세요.</mark>
+<h2>참고 자료</h2>
+<ul><li><a href="https://www.netlify.com/changelog/gpt-6-2-astra-sol-ai-gateway-agent-runners/">GPT-6.2 Astra and Sol now available in AI Gateway and Agent Runners</a></li><li><a href="https://developers.openai.com/api/docs/models">Models | OpenAI API</a></li><li><a href="https://developers.openai.com/api/docs/guides/images-vision">Images and vision | OpenAI API</a></li><li><a href="https://namu.wiki/w/ChatGPT">ChatGPT - 나무위키</a></li></ul>
+<p class="mg-ai-note" style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,0.35);font-size:0.9em;line-height:1.75;opacity:0.75;">이 글은 AI로 초안을 작성하고 사람이 사실 확인과 편집을 거쳐 발행했습니다. 본문에 인용한 수치와 일정은 함께 링크한 출처에서 확인할 수 있으며, 제도·요금처럼 자주 바뀌는 정보는 공식 공지로 한 번 더 확인해 주세요. 검수 절차와 필자 표기는 <a href="/about/">사이트 소개</a>에 정리해 두었습니다.</p>
+
+<div class="mg-faq">
+<h2>자주 묻는 질문</h2>
+<div class="mg-faq-item"><h3 class="mg-faq-q">GPT-6.2 Astra와 Sol은 언제 출시됐나요?</h3><p class="mg-faq-a">2026년 11월 17일입니다. Netlify 공식 변경 로그에도 같은 날짜로 두 모델이 AI Gateway와 Agent Runners에 추가됐다고 올라와 있습니다.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">GPT-6.2 Astra API 요금이 정말 20% 내렸나요?</h3><p class="mg-faq-a">AI타임스와 AI 매터스가 2026년 11월 17일 기사 제목에서 20% 인하를 보도했습니다. 정확한 단가는 OpenAI 공식 요금 페이지에서 확인해야 합니다.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">GPT-6.2 Astra Pro는 별도 모델인가요?</h3><p class="mg-faq-a">OrcaRouter는 Pro가 독립 모델이 아니라 기존 모델 위에 켜는 모드라고 분석했습니다. 켰을 때 비용과 품질이 어떻게 달라지는지는 공식 문서와 자기 작업으로 직접 확인하세요.</p></div>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"GPT-6.2 Astra와 Sol은 언제 출시됐나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 11월 17일입니다. Netlify 공식 변경 로그에도 같은 날짜로 두 모델이 AI Gateway와 Agent Runners에 추가됐다고 올라와 있습니다."}},{"@type":"Question","name":"GPT-6.2 Astra API 요금이 정말 20% 내렸나요?","acceptedAnswer":{"@type":"Answer","text":"AI타임스와 AI 매터스가 2026년 11월 17일 기사 제목에서 20% 인하를 보도했습니다. 정확한 단가는 OpenAI 공식 요금 페이지에서 확인해야 합니다."}},{"@type":"Question","name":"GPT-6.2 Astra Pro는 별도 모델인가요?","acceptedAnswer":{"@type":"Answer","text":"OrcaRouter는 Pro가 독립 모델이 아니라 기존 모델 위에 켜는 모드라고 분석했습니다. 켰을 때 비용과 품질이 어떻게 달라지는지는 공식 문서와 자기 작업으로 직접 확인하세요."}}]}</script>

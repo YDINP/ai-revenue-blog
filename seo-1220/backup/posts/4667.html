@@ -1,0 +1,49 @@
+<!-- mg-fix-1220:md -->
+<div class="mg-tldr"><span class="mg-tldr-badge">📌 핵심 요약</span><span class="mg-tldr-text">2026년 11월 공개된 Gemini 4 Carbon을 공식 문서 기준으로 정리했습니다. thinking_level 4단계 설정법, 400 오류를 피하는 3가지 주의점, 앱 요금제 3종 비교까지 담았습니다. 코딩·연구에 쓰기 전에 지금 확인하세요.</span></div>
+<h2>Gemini 4 Carbon, 공식 확인된 것과 아직 확인이 필요한 것</h2>
+<p>구글은 공식 블로그에서 Gemini 4 Carbon을 <strong>"our next frontier model"</strong>, 즉 차세대 프런티어 모델로 소개했습니다. GeekNews(2026년 11월 10일)는 헤드라인에서 이 모델을 '복잡한 코딩과 연구를 위한' 모델이라고 소개하며 일반 공개 소식을 전했습니다.</p>
+<p>공개는 단계적으로 진행됐습니다. 구글 블로그(10월 28일자)에 따르면 그 주부터 일부 사이버 방어자에게 먼저 제공됐고, 2026년 11월 10일에 이용 범위가 확대됐습니다. Google Cloud 문서의 지원 모델 목록에도 <strong>'Gemini 4 Carbon'과 '사이버 보안을 위한 Gemini 4 Carbon'이 따로 올라</strong> 있습니다.</p>
+<table><thead><tr><th>항목</th><th>확인 상태</th><th>근거</th></tr></thead><tbody><tr><td>모델 위상(차세대 프런티어)</td><td>공식 확인</td><td>구글 블로그</td></tr><tr><td>사고(thinking) 기능 지원</td><td>공식 확인</td><td>Cloud 사고 문서</td></tr><tr><td>사이버 보안용 변형 존재</td><td>공식 확인</td><td>Cloud 지원 모델 목록</td></tr><tr><td>벤치마크 점수</td><td>공식 확인(Intelligence Index v5.0 59점 등)</td><td>구글 블로그</td></tr><tr><td>API 단가</td><td>공식 확인(입문가 백만 토큰당 입력 $2·출력 $10)</td><td>구글 블로그</td></tr><tr><td>Gemini 앱 제공 요금제</td><td>보도 본문 미확보</td><td>공식 요금제 페이지 확인 필요</td></tr></tbody></table>
+<h2>코딩·연구 성능: 점수보다 먼저 알아 둘 설정</h2>
+<p>구글 블로그에 따르면 Gemini 4 Carbon은 Artificial Analysis Intelligence Index v5.0에서 59점(1위), SEC-bench Pro 88.2%, ExploitGym 54.8%, CWE-bench 71.0%를 기록했고, Terminal-Bench 4.0의 부정행위 성공률은 0.0%입니다. 성능과 바로 이어지는 설정도 공식 문서로 확인됩니다.</p>
+<p>Google Cloud 문서에 따르면 사고 모델은 답을 내기 전에 내부 '사고' 과정을 거칩니다. 덕분에 <strong>복잡한 다단계 계획을 세우고, 수학 문제를 풀고, 정확한 코드를 만들 수 있습니다.</strong> Gemini 4 Carbon도 이 기능을 지원하는 모델입니다.</p>
+<h3>thinking_level 3단계</h3>
+<p>Gemini 3 이상 모델은 <code>thinking_level</code> 파라미터로 추론 깊이를 정합니다. Gemini 4 Carbon이 지원하는 값은 <code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code> 세 가지(기본값 <code>MEDIUM</code>)이고, 응답 지연 시간과 추론 깊이 사이에서 균형을 고르는 방식입니다. <code>MINIMAL</code>은 Gemini 4 모델에서 지원되지 않습니다.</p>
+<ul><li><strong>대규모 리팩터링, 버그 원인 추적, 논문 비교 분석</strong>: 추론이 깊어야 하므로 <code>HIGH</code></li><li><strong>간단한 코드 설명, 요약</strong>: 응답 속도가 중요하므로 <code>LOW</code></li></ul>
+<h2>사용법: API로 호출할 때 주의할 점 3가지</h2>
+<mark>Gemini 4 모델에 thinking_budget을 넣으면 400 오류가 나므로 thinking_level만 써야 합니다.</mark>
+<ol><li><strong>thinking_budget 사용 금지</strong>: 문서에 따르면 Gemini 4 모델에서 <code>thinking_budget</code>을 설정하면 <code>400: INVALID_ARGUMENT</code> 오류가 반환됩니다.</li><li><strong>두 파라미터 동시 지정 금지</strong>: 한 요청에 <code>thinking_level</code>과 <code>thinking_budget</code>을 함께 넣어도 오류가 납니다.</li><li><strong>사고가 빠진 응답에 대비</strong>: 모델 동작은 비결정적이어서 설정을 해도 사고 부분 없이 답할 수 있습니다. 애플리케이션이 이런 응답도 처리하도록 만들어야 합니다.</li></ol>
+<div class="code-card"><div class="cc-head"><span class="cc-dots"><i></i><i></i><i></i></span><span class="cc-lang">PYTHON</span><button class="cc-copy" type="button" aria-label="코드 복사">복사</button></div><pre class="cc-pre"><code class="language-python"><span class="token keyword">from</span> google <span class="token keyword">import</span> genai
+<span class="token keyword">from</span> google<span class="token punctuation">.</span>genai <span class="token keyword">import</span> types
+
+client <span class="token operator">=</span> genai<span class="token punctuation">.</span>Client<span class="token punctuation">(</span><span class="token punctuation">)</span>
+response <span class="token operator">=</span> client<span class="token punctuation">.</span>models<span class="token punctuation">.</span>generate_content<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">'gemini-4-carbon'</span><span class="token punctuation">,</span>
+    contents<span class="token operator">=</span><span class="token string">'이 저장소의 테스트 실패 원인을 분석해 줘'</span><span class="token punctuation">,</span>
+    config<span class="token operator">=</span>types<span class="token punctuation">.</span>GenerateContentConfig<span class="token punctuation">(</span>
+        thinking_config<span class="token operator">=</span>types<span class="token punctuation">.</span>ThinkingConfig<span class="token punctuation">(</span>
+            thinking_level<span class="token operator">=</span>types<span class="token punctuation">.</span>ThinkingLevel<span class="token punctuation">.</span>HIGH
+        <span class="token punctuation">)</span>
+    <span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>text<span class="token punctuation">)</span></code></pre></div>
+<p>코드를 쓰지 않는다면 콘솔의 <strong>Agent Studio → 새로 만들기 → 채팅</strong>에서 모델을 고르고 '사고 수준' 드롭다운으로 같은 설정을 할 수 있습니다. 참고로 모델 수명 주기 문서의 정식 버전(GA) 표에는 <code>gemini-4-argon</code>(2026년 10월 13일 출시, 중단은 2027년 10월 13일 이후)만 보이고 Carbon은 없습니다. Carbon은 같은 문서의 '사용 가능 기간이 짧은 모델' 표에 <code>gemini-4-carbon</code>(2026년 11월 10일 출시, 중단 날짜 미정)으로 올라 있습니다.</p>
+<h2>가격: API 단가와 앱 요금제</h2>
+<p>구글 블로그에 따르면 Carbon의 API 입문가는 백만 토큰당 입력 $2, 출력 $10이며 캐시 입력은 95% 할인됩니다. 입문 기간이 끝나면 입력 $4, 출력 $20이 적용됩니다. <strong>결제 전에 공식 요금표를 꼭 확인하세요.</strong></p>
+<p>Gemini 앱 요금제는 공식 페이지(대한민국 기준)에서 확인할 수 있습니다.</p>
+<table><thead><tr><th>요금제</th><th>월 가격</th><th>주요 포함 내용</th><th>추천 대상</th></tr></thead><tbody><tr><td>무료</td><td>₩0</td><td>공식 페이지 확인</td><td>가볍게 무료 체험해 보려는 사용자</td></tr><tr><td>Google AI Plus</td><td>₩7,500</td><td>공식 페이지 확인</td><td>가성비를 따지는 일상 업무용</td></tr><tr><td>Google AI Pro</td><td>공식 페이지 확인</td><td>공식 페이지 확인</td><td>에이전트 개발·고급 분석용</td></tr></tbody></table>
+<p>앱에서 Carbon을 쓰려면 어느 요금제가 필요한지는 공식 안내를 확인해야 합니다.</p>
+<h2>조건별 선택 가이드</h2>
+<ul><li><strong>코드 에이전트나 연구 자동화를 만든다면</strong>: Gemini Enterprise Agent Platform에서 API로 Carbon을 호출하는 방식이 맞습니다. 문서 페이지에 '무료로 시작하기' 진입점이 있어 단가를 확인하기 전에 테스트해 볼 수 있습니다.</li><li><strong>문서 분석이나 자료 작성처럼 앱 중심으로 쓴다면</strong>: 요금제별 포함 모델을 공식 페이지에서 확인한 뒤 Google AI Pro 등 요금제를 고르세요.</li><li><strong>비용을 최소화하려면</strong>: Google AI Plus(월 ₩7,500)가 가성비 선택입니다. 포함 사용량은 공식 페이지에서 확인하세요.</li></ul>
+<strong>가장 추천하는 서비스</strong>는 코딩·연구가 목적이라면 <strong>Gemini Enterprise Agent Platform에서 Carbon을 <code>thinking_level=HIGH</code>로 호출하는 구성</strong>입니다. 단, 단가는 공식 요금표를 확인한 뒤 결정하세요.
+<h2>참고 자료</h2>
+<ul><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/">Introducing Gemini 4 Carbon - News from Google</a></li><li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking?hl=ko">사고 | Gemini Enterprise Agent Platform</a></li><li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions?hl=ko">모델 버전 및 수명 주기 | Gemini Enterprise Agent Platform</a></li><li><a href="https://gemini.google/about/">Gemini – Google에서 제공하는 나만의 AI 어시스턴트</a></li></ul>
+<p class="mg-ai-note" style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,0.35);font-size:0.9em;line-height:1.75;opacity:0.75;">이 글은 AI로 초안을 작성하고, 인용 출처와 대조하는 자동 사실검증을 거쳐 발행했습니다. 본문에 인용한 수치와 일정은 함께 링크한 출처에서 확인할 수 있으며, 제도·요금처럼 자주 바뀌는 정보는 공식 공지로 한 번 더 확인해 주세요. 검수 절차와 필자 표기는 <a href="/about/">사이트 소개</a>에 정리해 두었습니다.</p>
+
+<div class="mg-faq">
+<h2>자주 묻는 질문</h2>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Gemini 4 Carbon에서 thinking_budget을 쓸 수 있나요?</h3><p class="mg-faq-a">쓸 수 없습니다. Google Cloud 문서에 따르면 Gemini 4 모델에 thinking_budget을 설정하면 400: INVALID_ARGUMENT 오류가 납니다. 대신 thinking_level(MINIMAL·LOW·MEDIUM·HIGH)을 쓰세요.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Gemini 4 Carbon의 API 가격은 얼마인가요?</h3><p class="mg-faq-a">가격 관련 보도 제목은 있지만 본문을 확인할 수 없어 이 글에는 수치를 싣지 않았습니다. 공식 요금표에서 최신 단가와 변경 일정을 확인하세요.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Google AI Pro를 구독하면 Carbon을 쓸 수 있나요?</h3><p class="mg-faq-a">공식 요금제 페이지에서 Google AI Pro에 명시된 상위 모델은 Gemini 4 Argon입니다. Carbon을 쓸 수 있는 요금제는 공식 안내에서 확인해야 합니다.</p></div>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gemini 4 Carbon에서 thinking_budget을 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"쓸 수 없습니다. Google Cloud 문서에 따르면 Gemini 4 모델에 thinking_budget을 설정하면 400: INVALID_ARGUMENT 오류가 납니다. 대신 thinking_level(MINIMAL·LOW·MEDIUM·HIGH)을 쓰세요."}},{"@type":"Question","name":"Gemini 4 Carbon의 API 가격은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"가격 관련 보도 제목은 있지만 본문을 확인할 수 없어 이 글에는 수치를 싣지 않았습니다. 공식 요금표에서 최신 단가와 변경 일정을 확인하세요."}},{"@type":"Question","name":"Google AI Pro를 구독하면 Carbon을 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"공식 요금제 페이지에서 Google AI Pro에 명시된 상위 모델은 Gemini 4 Argon입니다. Carbon을 쓸 수 있는 요금제는 공식 안내에서 확인해야 합니다."}}]}</script>

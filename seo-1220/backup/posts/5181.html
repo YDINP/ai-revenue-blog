@@ -1,0 +1,41 @@
+<!-- mg-fix-1220:md -->
+<div class="mg-tldr"><span class="mg-tldr-badge">📌 핵심 요약</span><span class="mg-tldr-text">MCP와 API의 차이를 3가지 기준(호출 주체·인증·보안)으로 정리했습니다. Claude Code 연결 방법과 Search1API·Heyzine 사례로 언제 무엇을 써야 할지 판단하는 법을 담았습니다. 이것만 알면 충분합니다. 지금 바로 비교해보세요.</span></div>
+<h2>MCP와 API는 서로 바꿔 부르는 말이 아니다</h2>
+<p>2026년 들어 'MCP를 쓸까, API를 바로 부를까'를 두고 고민하는 팀이 많아졌습니다. 두 개념은 층위가 다릅니다.</p>
+<ul><li><strong>API</strong>: 서비스가 프로그램에 내놓는 호출 규격입니다. 언제, 어떤 순서로 부를지는 개발자가 코드로 정합니다.</li><li><strong>MCP(Model Context Protocol)</strong>: Claude Code 공식 문서에 따르면 AI 도구 통합을 위한 오픈 소스 표준입니다. MCP 서버는 AI에게 도구, 데이터베이스, API에 접근할 통로를 줍니다.</li></ul>
+<mark>MCP는 API를 대체하지 않고, AI가 API를 골라 쓸 수 있도록 감싸는 층이다.</mark>
+<h3>가장 큰 차이는 호출을 누가 결정하느냐</h3>
+<p>API를 직접 쓰면 호출 시점과 파라미터를 코드가 정합니다. MCP로 연결하면 대화 맥락을 보고 AI가 어떤 도구를 부를지 고릅니다. Claude Code 문서는 MCP 서버를 연결할 시점을 이렇게 설명합니다. 이슈 추적기나 모니터링 대시보드 같은 다른 도구의 데이터를 채팅창에 계속 복사해 붙이고 있다면 그때가 연결할 때입니다. 연결하고 나면 Claude가 붙여 넣은 내용 대신 그 시스템을 직접 읽고 작업합니다.</p>
+<h2>같은 서비스가 두 입구를 모두 여는 사례</h2>
+<h3>Search1API: 원격 MCP(OAuth 2.1)와 로컬 npm</h3>
+<p>Search1API는 웹 검색, 뉴스, 페이지 수집, 사이트맵 탐색, 트렌드 조회를 한 API로 묶은 서비스입니다. 공식 MCP 서버는 두 가지 방식으로 연결할 수 있습니다.</p>
+<ul><li><strong>원격 MCP</strong>: OAuth를 지원하는 클라이언트라면 원격 MCP URL에 바로 붙은 뒤 브라우저에서 로그인하고 접근을 승인합니다.</li><li><strong>로컬 실행</strong>: npm으로 설치해 돌리고, 대시보드에서 받은 API 키를 그대로 씁니다.</li></ul>
+<p>눈여겨볼 점은 도구 목록 조회(<code>initialize</code>, <code>tools/list</code>)까지 포함해 <strong>모든 MCP 요청에 자격 증명이 필요하다</strong>는 것입니다. 이미 API 키로 연동해 둔 팀은 그 키를 MCP에도 쓸 수 있어 연동을 두 번 만들지 않아도 됩니다.</p>
+<h2>상황별 비교표</h2>
+<table><thead><tr><th>상황</th><th>맞는 방식</th><th>이유</th><th>추천 대상 · 구매 포인트</th></tr></thead><tbody><tr><td>실행 순서가 정해진 배치·자동화</td><td>API 직접 호출</td><td>호출 순서와 재시도를 코드로 통제할 수 있음</td><td>백엔드 팀. 호출량 기준 요금제를 비교하세요</td></tr><tr><td>사람이 그때그때 묻는 탐색·조회</td><td>MCP</td><td>AI가 맥락을 보고 도구를 고름</td><td>Claude Code 사용자. Directory의 검토된 커넥터부터 고르세요</td></tr><tr><td>외부 이벤트에 반응</td><td>둘 다 가능</td><td>웹훅은 결정적으로 처리하고, MCP 채널은 AI가 해석함</td><td>알림을 AI가 분류해야 하는 팀</td></tr><tr><td>외부 웹 콘텐츠를 가져오는 작업</td><td>MCP + 검증 절차</td><td>프롬프트 주입 위험이 있음</td><td>신뢰할 수 있는 서버인지 확인한 뒤 연결하세요</td></tr></tbody></table>
+<h2>언제 무엇을 쓸지 정하는 기준 4가지</h2>
+<h3>1. 결과가 매번 같아야 하나</h3>
+<p>결제, 정산, 대량 변환처럼 결과가 매번 같아야 하는 작업은 API를 직접 호출하는 편이 낫습니다. AI가 도구를 고르는 과정이 끼면 디버깅할 지점이 하나 더 늘어납니다.</p>
+<h3>2. 질문이 매번 달라지나</h3>
+<p>Claude Code 문서에 나온 예시처럼 'JIRA 이슈 내용대로 기능을 넣고 GitHub에 PR을 만들어 줘', '이 기능을 쓴 사용자를 PostgreSQL에서 찾아 줘' 같은 요청은 매번 조합이 달라집니다. 이런 일은 MCP가 맞습니다.</p>
+<h3>3. 자리를 비운 사이에도 반응해야 하나</h3>
+<p>문서에 따르면 MCP 서버는 채널로도 동작합니다. 세션에 메시지를 밀어 넣는 방식이라 Telegram 메시지, Discord 채팅, webhook 이벤트에 Claude가 반응할 수 있습니다.</p>
+<h3>4. 보안은 어떻게 챙기나</h3>
+<mark>외부 콘텐츠를 가져오는 MCP 서버는 프롬프트 주입 위험에 노출될 수 있으니, 연결하기 전에 신뢰할 수 있는 서버인지 확인해야 한다.</mark> Anthropic Directory에는 검토를 거친 커넥터가 올라와 있고, 원격 서버라면 <code>claude mcp add</code>로 추가할 수 있습니다.
+<h2>Claude Code에서 직접 MCP 서버를 만들 때</h2>
+<p>기존 사내 API를 MCP로 감싸고 싶다면 공식 <code>mcp-server-dev</code> 플러그인으로 Claude에게 서버 뼈대를 만들게 할 수 있습니다.</p>
+<div class="code-card"><div class="cc-head"><span class="cc-dots"><i></i><i></i><i></i></span><span class="cc-lang">CODE</span><button class="cc-copy" type="button" aria-label="코드 복사">복사</button></div><pre class="cc-pre"><code class="language-">/plugin install mcp-server-dev@claude-plugins-official</code></pre></div>
+<p>마켓플레이스를 찾지 못한다는 메시지가 나오면 <code>/plugin marketplace add anthropics/claude-plugins-official</code>로 먼저 추가한 뒤 다시 설치합니다.</p>
+<h2>결론: 가장 추천하는 조합</h2>
+<p>고정된 자동화는 API로, 사람이 묻는 탐색 작업은 MCP로 나누는 것이 기본입니다. <strong>가장 추천하는 출발점은 Claude Code에 Anthropic Directory의 검토된 커넥터를 붙이는 것</strong>입니다. 따로 검증할 부분이 적어 도입 부담이 가장 작습니다. 웹 검색 도구가 필요하다면 OAuth 2.1 원격 연결과 기존 API 키 연동을 모두 지원하는 Search1API MCP가 선택지가 됩니다. 요금, 무료 체험 여부, 할인 조건은 바뀔 수 있으니 결제 전에 각 공식 페이지에서 확인하세요.</p>
+<h2>참고 자료</h2>
+<ul><li><a href="https://code.claude.com/docs/ko/mcp">MCP를 통해 Claude Code를 도구에 연결하기</a></li><li><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP</a></li><li><a href="https://github.com/fatwang2/search1api-mcp">GitHub - superagents-lab/search1api-mcp</a></li></ul>
+<p class="mg-ai-note" style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,0.35);font-size:0.9em;line-height:1.75;opacity:0.75;">이 글은 AI로 초안을 작성하고, 인용 출처와 대조하는 자동 사실검증을 거쳐 발행했습니다. 본문에 인용한 수치와 일정은 함께 링크한 출처에서 확인할 수 있으며, 제도·요금처럼 자주 바뀌는 정보는 공식 공지로 한 번 더 확인해 주세요. 검수 절차와 필자 표기는 <a href="/about/">사이트 소개</a>에 정리해 두었습니다.</p>
+
+<div class="mg-faq">
+<h2>자주 묻는 질문</h2>
+<div class="mg-faq-item"><h3 class="mg-faq-q">MCP를 쓰면 기존 API는 필요 없나요?</h3><p class="mg-faq-a">아닙니다. MCP 서버는 결국 내부에서 서비스의 API나 데이터베이스에 접근합니다. MCP는 그 위에서 AI가 도구를 고를 수 있게 해 주는 표준 연결 층입니다.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">MCP 서버를 연결할 때 가장 조심할 점은 무엇인가요?</h3><p class="mg-faq-a">외부 콘텐츠를 가져오는 서버는 프롬프트 주입 위험에 노출될 수 있습니다. 연결하기 전에 서버를 신뢰할 수 있는지 확인하고, 가능하면 Anthropic Directory처럼 검토를 거친 커넥터부터 쓰세요.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">이미 API 키로 연동한 서비스도 MCP로 쓸 수 있나요?</h3><p class="mg-faq-a">서비스마다 다릅니다. Search1API는 OAuth 원격 연결과 함께 대시보드의 API 키를 쓰는 기존 방식도 지원합니다. 다른 서비스는 해당 서비스의 개발자 문서에서 MCP 지원 여부와 인증 방식을 확인하세요.</p></div>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MCP를 쓰면 기존 API는 필요 없나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. MCP 서버는 결국 내부에서 서비스의 API나 데이터베이스에 접근합니다. MCP는 그 위에서 AI가 도구를 고를 수 있게 해 주는 표준 연결 층입니다."}},{"@type":"Question","name":"MCP 서버를 연결할 때 가장 조심할 점은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"외부 콘텐츠를 가져오는 서버는 프롬프트 주입 위험에 노출될 수 있습니다. 연결하기 전에 서버를 신뢰할 수 있는지 확인하고, 가능하면 Anthropic Directory처럼 검토를 거친 커넥터부터 쓰세요."}},{"@type":"Question","name":"이미 API 키로 연동한 서비스도 MCP로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"서비스마다 다릅니다. Search1API는 OAuth 원격 연결과 함께 대시보드의 API 키를 쓰는 기존 방식도 지원합니다. 다른 서비스는 해당 서비스의 개발자 문서에서 MCP 지원 여부와 인증 방식을 확인하세요."}}]}</script>

@@ -1,0 +1,43 @@
+<!-- mg-fix-1220:md -->
+<div class="mg-tldr"><span class="mg-tldr-badge">📌 핵심 요약</span><span class="mg-tldr-text">2026년 파이썬 설치 방법을 윈도우 5단계, 맥 4단계로 정리했습니다. 32비트 PC 주의점, Add Python to PATH를 놓쳤을 때 환경변수 수동 설정법, venv·pip 첫 세팅까지 담았습니다. 이것만 알면 충분합니다. 지금 바로 확인하세요.</span></div>
+<h2>2026년에 파이썬을 새로 깔 때 먼저 볼 것 두 가지</h2>
+<p>파이썬은 1991년 귀도 반 로섬이 발표한 언어이고, 공식 배포처는 지금도 python.org입니다. 설치는 몇 분이면 끝납니다. 막히는 곳은 대개 <strong>버전 선택</strong>과 <strong>PATH 환경변수</strong> 두 군데입니다.</p>
+<strong>첫째, 운영체제 비트 수부터 보세요.</strong> 설치 파일을 받기 전에 python.org 다운로드 페이지에서 내 운영체제에 맞는 설치 파일이 있는지 공식 안내로 확인하세요.
+<strong>둘째, 쓰려는 도구의 최소 버전을 확인하세요.</strong> 공부용이라면 python.org에 올라온 최신 안정판을 받으면 됩니다. 특정 라이브러리나 도구를 쓰려는 목적이라면 그 도구 문서에 적힌 최소 버전부터 확인하세요.
+<h2>윈도우 파이썬 설치 방법 5단계</h2>
+<ol><li>python.org에 들어가 Downloads 메뉴에서 최신 안정판 설치 파일을 받습니다.</li><li>설치 첫 화면 아래쪽 <strong>Add Python to PATH</strong>에 체크합니다.</li><li>Install Now를 눌러 설치를 진행합니다.</li><li>시작 → 모든 앱 → Python 3.x 폴더에 Python과 IDLE이 생겼는지 확인합니다.</li><li>cmd나 PowerShell을 열고 <code>python --version</code>을 입력해 버전 번호가 나오는지 봅니다.</li></ol>
+<mark>설치 첫 화면에서 Add Python to PATH만 체크하면 환경변수는 따로 손댈 일이 거의 없습니다.</mark>
+<h3>체크를 놓쳤다면: PATH 환경변수 직접 설정</h3>
+<p>체크를 빼먹었다고 다시 설치할 필요는 없습니다. 설치가 끝난 뒤 시스템 환경변수에서 PATH를 추가하면 됩니다.</p>
+<ol><li>시작 메뉴에서 <strong>시스템 환경 변수 편집</strong>을 검색해 엽니다.</li><li>환경 변수 → 사용자 변수의 Path → 편집을 누릅니다.</li><li>파이썬 설치 폴더와 그 안의 Scripts 폴더를 한 줄씩 추가합니다.</li><li>열려 있던 터미널을 모두 닫았다가 새로 열고 <code>python --version</code>을 다시 입력합니다.</li></ol>
+<p>설치 폴더 위치를 모르겠다면 IDLE에서 <code>import sys; print(sys.executable)</code>을 실행하세요. 파이썬 실행 파일 경로가 출력됩니다. <strong>Scripts 폴더를 빠뜨리면</strong> python은 실행되는데 pip 명령만 인식되지 않는 문제가 생깁니다.</p>
+<h2>맥 파이썬 설치 방법 4단계</h2>
+<p>예전 macOS에는 Python 2.7이 기본으로 들어 있었습니다. macOS 10.8부터 12.3까지는 지금도 2.7이 남아 있을 수 있지만, 애플은 더 이상 파이썬을 기본으로 넣지 않습니다. 2.7은 지원과 업데이트가 끝난 버전이므로 새로 설치해야 합니다.</p>
+<ol><li>터미널을 열고 <code>python3 --version</code>으로 Python 3가 이미 있는지 확인합니다.</li><li>python.org에서 macOS용 인스톨러 패키지를 받습니다.</li><li>패키지를 더블클릭하고 화면 안내대로 설치합니다. 설치가 끝나면 Finder 창이 열리며 설치 폴더가 보입니다.</li><li>그 폴더에서 IDLE을 실행하고 <code>print</code> 문 한 줄을 입력해 결과가 출력되는지 확인합니다.</li></ol>
+<p>맥에서는 <code>python</code> 대신 <strong><code>python3</code>라고 버전을 붙여 입력하는 것</strong>이 안전합니다. 그래야 남아 있는 2.7과 헷갈리지 않습니다.</p>
+<h2>설치 직후 할 일: venv와 pip</h2>
+<p>파이썬을 깔았다면 프로젝트마다 가상환경(venv)을 따로 만드는 습관을 들이세요. 패키지를 pip로 전역에 설치하다 보면 프로젝트끼리 버전이 부딪히기 쉽습니다.</p>
+<div class="code-card"><div class="cc-head"><span class="cc-dots"><i></i><i></i><i></i></span><span class="cc-lang">CODE</span><button class="cc-copy" type="button" aria-label="코드 복사">복사</button></div><pre class="cc-pre"><code class="language-">python -m venv .venv
+# 윈도우
+.venv\Scripts\activate
+# 맥
+source .venv/bin/activate
+pip install 패키지이름</code></pre></div>
+<p>가상환경을 켜 두면 pip로 설치한 패키지가 그 폴더 안에만 들어갑니다. 프로젝트를 지울 때 폴더째 지우면 깔끔하게 정리됩니다.</p>
+<h2>편집기·실습 환경 비교</h2>
+<table><thead><tr><th>선택지</th><th>비용</th><th>맞는 작업</th><th>추천 대상</th><th>구매 포인트</th></tr></thead><tbody><tr><td>IDLE</td><td>파이썬에 포함, 무료</td><td>설치 확인, 짧은 코드 테스트</td><td>처음 실행해 보는 입문자</td><td>따로 설치할 필요 없음</td></tr><tr><td>Visual Studio Code</td><td>무료</td><td>프로젝트 개발, 가상환경 연결</td><td>입문부터 실무까지</td><td>구문 강조 등 무료로도 기능이 충분함</td></tr></tbody></table>
+<h3>새 노트북을 사야 한다면 볼 조건</h3>
+<p>최저가 매물이나 중고를 볼 때는 판매 페이지의 운영체제 항목을 꼭 확인하세요. 프로젝트마다 venv를 만들면 패키지가 계속 쌓이니 저장 공간도 넉넉한 쪽이 편합니다.</p>
+<h2>결론: 가장 추천하는 조합</h2>
+<strong>가장 추천하는 조합은 python.org 공식 인스톨러에 무료 편집기 Visual Studio Code를 더하는 것입니다.</strong> 돈 드는 것이 하나도 없고, 무료 체험 기간이나 유료 플랜을 따질 필요도 없습니다. 윈도우에서는 PATH 체크 하나, 맥에서는 <code>python3</code> 명령 습관 하나만 챙기면 설치와 환경변수 설정이 한 번에 끝납니다.
+<h2>참고 자료</h2>
+<ul><li><a href="https://bluesharehub.com/%EC%9C%88%EB%8F%84%EC%9A%B011-%ED%8C%8C%EC%9D%B4%EC%8D%ACpython-%EC%84%A4%EC%B9%98%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95/">윈도우11 파이썬(Python) 설치하는 방법</a></li><li><a href="https://new.atsit.in/17336/">Mac에 Python을 설치하고 첫 번째 스크립트를 실행하는 방법 – All Things N</a></li><li><a href="https://unisquads.io/w/%ED%8C%8C%EC%9D%B4%EC%8D%AC">파이썬 - Unisquads</a></li><li><a href="https://the-underdogs.kr/news/kiwoom-mcp-claude-order-approval">키움증권 MCP 연결 방법과 클로드 주문 범위</a></li></ul>
+<p class="mg-ai-note" style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,0.35);font-size:0.9em;line-height:1.75;opacity:0.75;">이 글은 AI로 초안을 작성하고, 인용 출처와 대조하는 자동 사실검증을 거쳐 발행했습니다. 본문에 인용한 수치와 일정은 함께 링크한 출처에서 확인할 수 있으며, 제도·요금처럼 자주 바뀌는 정보는 공식 공지로 한 번 더 확인해 주세요. 검수 절차와 필자 표기는 <a href="/about/">사이트 소개</a>에 정리해 두었습니다.</p>
+
+<div class="mg-faq">
+<h2>자주 묻는 질문</h2>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Add Python to PATH를 체크하지 않고 설치했는데 다시 깔아야 하나요?</h3><p class="mg-faq-a">다시 설치하지 않아도 됩니다. 시스템 환경 변수 편집에서 Path에 파이썬 설치 폴더와 Scripts 폴더를 추가하면 됩니다. 추가한 뒤에는 터미널을 새로 열어야 바뀐 설정이 적용됩니다.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">32비트 윈도우 PC에도 최신 파이썬을 설치할 수 있나요?</h3><p class="mg-faq-a">파이썬 3.9 이상은 64비트 운영체제에서만 쓸 수 있습니다. 최신 버전이 필요하다면 64비트 운영체제가 설치된 기기가 있어야 합니다.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">맥에서 python 명령을 입력하면 2.7 버전이 나옵니다. 왜 그런가요?</h3><p class="mg-faq-a">macOS 10.8부터 12.3까지는 Python 2.7이 기본으로 남아 있을 수 있습니다. python.org에서 Python 3를 설치한 뒤 python3 명령으로 실행하면 두 버전이 섞이지 않습니다.</p></div>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Add Python to PATH를 체크하지 않고 설치했는데 다시 깔아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"다시 설치하지 않아도 됩니다. 시스템 환경 변수 편집에서 Path에 파이썬 설치 폴더와 Scripts 폴더를 추가하면 됩니다. 추가한 뒤에는 터미널을 새로 열어야 바뀐 설정이 적용됩니다."}},{"@type":"Question","name":"32비트 윈도우 PC에도 최신 파이썬을 설치할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"파이썬 3.9 이상은 64비트 운영체제에서만 쓸 수 있습니다. 최신 버전이 필요하다면 64비트 운영체제가 설치된 기기가 있어야 합니다."}},{"@type":"Question","name":"맥에서 python 명령을 입력하면 2.7 버전이 나옵니다. 왜 그런가요?","acceptedAnswer":{"@type":"Answer","text":"macOS 10.8부터 12.3까지는 Python 2.7이 기본으로 남아 있을 수 있습니다. python.org에서 Python 3를 설치한 뒤 python3 명령으로 실행하면 두 버전이 섞이지 않습니다."}}]}</script>

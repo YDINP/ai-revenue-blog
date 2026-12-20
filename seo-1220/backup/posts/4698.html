@@ -1,0 +1,35 @@
+<!-- mg-fix-1220:md -->
+<div class="mg-tldr"><span class="mg-tldr-badge">📌 핵심 요약</span><span class="mg-tldr-text">2026년 11월 기준 Qwen4-Max의 성능·벤치마크·가격·사용법을 5가지 체크포인트로 정리했습니다. 공식 수치 확인법과 가성비 좋은 접속 경로까지, 결제 전에 지금 바로 비교해보세요.</span></div>
+<h2>Qwen4-Max를 찾는 사람이 먼저 알아야 할 것</h2>
+<p>알리바바의 Qwen 시리즈에서 'Max'는 늘 가장 큰 플래그십 모델에 붙는 이름이었습니다. Qwen2.5-Max와 Qwen3-Max가 그랬습니다. Qwen4-Max는 이미 알리바바 클라우드 Model Studio 문서에 'Flagship model for the best quality'로 올라 있습니다. 가중치 공개 여부와 제공 방식은 공식 공지로 확인하세요.</p>
+<p>이 글은 2026년 11월 17일에 썼습니다. 지금 시점에 출처를 붙여 확인할 수 있는 Qwen4-Max 벤치마크 점수와 토큰 단가는 이 글에 담지 못했습니다. 숫자를 지어내는 대신, <strong>공식 수치를 어디서 어떻게 확인하고 무엇을 기준으로 비교할지</strong>를 정리했습니다.</p>
+<mark>Max 모델은 블로그 요약표보다 공식 모델 카드와 요금 페이지를 먼저 보세요.</mark>
+<h2>성능과 벤치마크, 이렇게 읽으세요</h2>
+<h3>어떤 벤치마크를 봐야 하나</h3>
+<p>용도에 따라 봐야 할 지표가 다릅니다.</p>
+<ul><li><strong>코딩 에이전트</strong>: SWE-bench Verified(실제 GitHub 이슈 해결), Terminal-Bench(터미널 작업 수행)</li><li><strong>추론·수학</strong>: AIME 계열, GPQA</li><li><strong>일반 대화 품질</strong>: LMArena 같은 사람 선호도 기반 순위</li></ul>
+<h3>점수를 비교할 때 확인할 세 가지</h3>
+<ol><li><strong>측정 조건</strong>: thinking(추론) 모드를 켰는지, 도구를 썼는지에 따라 같은 모델도 점수가 크게 달라집니다.</li><li><strong>자체 측정인지 리더보드인지</strong>: 제조사 발표 점수는 SWE-bench·Terminal-Bench 공식 리더보드에 올라온 값과 맞춰 보세요.</li><li><strong>비교 대상의 버전</strong>: 경쟁 모델의 예전 버전과 비교한 표는 아닌지 확인하세요.</li></ol>
+<h2>가격 구조와 가성비 판단법</h2>
+<p>Qwen4-Max의 과금 방식과 단가는 알리바바 클라우드 Model Studio 공식 요금 페이지에서 확인하세요.</p>
+<p>가성비는 단가만으로 정해지지 않습니다. 같은 작업을 끝내는 데 드는 <strong>총 토큰 수</strong>(추론 모드는 출력 토큰이 크게 늘어남)와 <strong>재시도 횟수</strong>를 같이 따져야 실제 비용이 나옵니다.</p>
+<h2>사용법: 접속 경로 비교</h2>
+<table><thead><tr><th>경로</th><th>특징</th><th>주의점</th><th>추천 대상</th></tr></thead><tbody><tr><td>Qwen Chat (웹·앱)</td><td>가입 후 바로 대화, 결제 없이 시험 가능</td><td>사용량 한도·정책 변경 가능</td><td>먼저 성능을 보고 싶은 개인</td></tr><tr><td>알리바바 클라우드 Model Studio API</td><td>공식 경로, OpenAI 호환 엔드포인트 제공</td><td>리전·결제 수단 설정 필요</td><td>서비스에 붙일 개발자·기업</td></tr><tr><td>모델 중개 API(OpenRouter 등)</td><td>키 하나로 여러 모델 비교</td><td>등록 시점·단가가 공식과 다를 수 있음</td><td>여러 모델을 A/B 테스트하는 팀</td></tr><tr><td>오픈 가중치 Qwen(Hugging Face)</td><td>로컬·자체 서버 실행</td><td>Max 가중치 공개 여부는 공식 저장소에서 확인</td><td>데이터를 밖으로 못 내보내는 조직</td></tr></tbody></table>
+<h3>API 호출 기본 흐름</h3>
+<ol><li>Model Studio 콘솔에서 API 키를 발급합니다.</li><li>OpenAI SDK의 <code>base_url</code>을 Model Studio의 호환 엔드포인트로 바꿉니다.</li><li><code>model</code> 값에는 문서에 적힌 <strong>정확한 모델 ID</strong>를 넣습니다. 스냅샷 버전과 최신 별칭이 따로 있는 경우가 많습니다.</li></ol>
+<h2>같이 준비하면 좋은 서비스와 장비</h2>
+<ul><li><strong>Model Studio 신규 가입 혜택</strong>: 신규 계정에 무료 체험 토큰을 주는 경우가 있습니다. 운영에 쓰기 전에 실제 프롬프트로 품질과 토큰 소모량을 재 볼 수 있어서, 결제 전에 콘솔에서 지금 받을 수 있는 혜택인지 확인해 볼 만합니다.</li><li><strong>모델 중개 API 크레딧</strong>: 여러 플래그십 모델을 같은 프롬프트로 비교해야 할 때 필요합니다. 계정을 여러 개 만들 필요가 없지만, 할인 단가처럼 보여도 공식 요금과 한 번 대조하세요.</li><li><strong>로컬용 GPU(VRAM 24GB급)</strong>: 가중치가 공개된 Qwen 모델을 직접 돌릴 때 필요합니다. 양자화 모델도 VRAM이 모자라면 속도가 크게 떨어지니, 최저가만 보지 말고 모델 크기에 맞는 VRAM부터 고르세요.</li></ul>
+<h2>결론: 가장 추천하는 경로</h2>
+<strong>가장 추천하는 경로는 알리바바 클라우드 Model Studio 공식 API입니다.</strong> 모델 ID, 단가, 컨텍스트 길이가 가장 먼저, 가장 정확하게 반영되는 곳이기 때문입니다. 개인이라면 Qwen Chat으로 먼저 성능을 보고, 서비스에 붙일 때 Model Studio로 넘어가는 순서가 비용을 아끼는 방법입니다.
+<mark>벤치마크 점수보다 내 작업에서 드는 총 토큰 비용이 진짜 가성비입니다.</mark>
+<h2>참고 자료</h2>
+<ul><li><a href="https://qwen.ai">Qwen 공식 사이트</a></li><li><a href="https://www.alibabacloud.com/help/en/model-studio/">Alibaba Cloud Model Studio 문서</a></li><li><a href="https://www.swebench.com">SWE-bench 공식 리더보드</a></li><li><a href="https://www.tbench.ai">Terminal-Bench 공식 사이트</a></li></ul>
+<p class="mg-ai-note" style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,0.35);font-size:0.9em;line-height:1.75;opacity:0.75;">이 글은 AI로 초안을 작성하고, 인용 출처와 대조하는 자동 사실검증을 거쳐 발행했습니다. 본문에 인용한 수치와 일정은 함께 링크한 출처에서 확인할 수 있으며, 제도·요금처럼 자주 바뀌는 정보는 공식 공지로 한 번 더 확인해 주세요. 검수 절차와 필자 표기는 <a href="/about/">사이트 소개</a>에 정리해 두었습니다.</p>
+
+<div class="mg-faq">
+<h2>자주 묻는 질문</h2>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Qwen4-Max는 무료로 쓸 수 있나요?</h3><p class="mg-faq-a">이전 Max 모델들은 Qwen Chat에서 결제 없이 대화해 볼 수 있었고, API는 토큰 종량제였습니다. Qwen4-Max의 무료 범위와 한도는 Qwen Chat과 Model Studio 공지에서 확인하세요.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Qwen4-Max를 로컬 PC에 설치할 수 있나요?</h3><p class="mg-faq-a">Qwen의 Max급 모델은 지금까지 가중치를 공개하지 않았습니다. 로컬에서 돌리려면 Hugging Face에 공개된 Qwen 하위 모델을 쓰는 게 현실적이고, 모델 크기에 맞는 VRAM이 필요합니다.</p></div>
+<div class="mg-faq-item"><h3 class="mg-faq-q">Qwen4-Max 벤치마크 점수는 어디서 믿을 수 있게 확인하나요?</h3><p class="mg-faq-a">알리바바의 공식 모델 카드나 발표 자료를 기준으로 삼고, SWE-bench와 Terminal-Bench 공식 리더보드에 등록된 값과 맞춰 보세요. 추론 모드나 도구 사용 같은 측정 조건이 같은지도 꼭 확인해야 합니다.</p></div>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qwen4-Max는 무료로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"이전 Max 모델들은 Qwen Chat에서 결제 없이 대화해 볼 수 있었고, API는 토큰 종량제였습니다. Qwen4-Max의 무료 범위와 한도는 Qwen Chat과 Model Studio 공지에서 확인하세요."}},{"@type":"Question","name":"Qwen4-Max를 로컬 PC에 설치할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Qwen의 Max급 모델은 지금까지 가중치를 공개하지 않았습니다. 로컬에서 돌리려면 Hugging Face에 공개된 Qwen 하위 모델을 쓰는 게 현실적이고, 모델 크기에 맞는 VRAM이 필요합니다."}},{"@type":"Question","name":"Qwen4-Max 벤치마크 점수는 어디서 믿을 수 있게 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"알리바바의 공식 모델 카드나 발표 자료를 기준으로 삼고, SWE-bench와 Terminal-Bench 공식 리더보드에 등록된 값과 맞춰 보세요. 추론 모드나 도구 사용 같은 측정 조건이 같은지도 꼭 확인해야 합니다."}}]}</script>

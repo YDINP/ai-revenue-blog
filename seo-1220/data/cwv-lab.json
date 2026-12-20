@@ -1,0 +1,58 @@
+[
+ {
+  "url": "https://mungge.com/",
+  "ttfb": 887,
+  "dcl": 22625,
+  "load": 30528,
+  "fcp": 2332,
+  "requests": 77,
+  "kb": 2338,
+  "js": 44,
+  "thirdParty": "fonts.googleapis.com www.googletagmanager.com pagead2.googlesyndication.com secure.gravatar.com cdn.jsdelivr.net cdn-reach.hostinger.com googleads.g.doubleclick.net ep1.adtrafficquality.google ep2.adtrafficquality.google www.google.com",
+  "lcp": 2384,
+  "lcpEl": "H1",
+  "cls": 0.304
+ },
+ {
+  "url": "https://mungge.com/2026-07-07-game-steam-upcoming-games-2026-h2-wishlist/",
+  "ttfb": 1191,
+  "dcl": 25790,
+  "load": 36003,
+  "fcp": 3068,
+  "requests": 86,
+  "kb": 2396,
+  "js": 47,
+  "thirdParty": "fonts.googleapis.com www.googletagmanager.com pagead2.googlesyndication.com secure.gravatar.com cdn.jsdelivr.net cdn-reach.hostinger.com ads-partners.coupang.com xyprbsmagtlzebxyxsvj.supabase.co googleads.g.doubleclick.net ep1.adtrafficquality.google ep2.adtrafficquality.google www.google.com",
+  "lcp": 3068,
+  "lcpEl": "IMG https://mungge.com/wp-content/uploads/2026/07/2026-07-07-game-steam-upcoming-games-2026-h2",
+  "cls": 0.035
+ },
+ {
+  "url": "https://mungge.com/tools/hourly-wage-calculator/",
+  "ttfb": 919,
+  "dcl": 22842,
+  "load": 28762,
+  "fcp": 2796,
+  "requests": 80,
+  "kb": 2153,
+  "js": 44,
+  "thirdParty": "fonts.googleapis.com www.googletagmanager.com pagead2.googlesyndication.com secure.gravatar.com cdn.jsdelivr.net cdn-reach.hostinger.com xyprbsmagtlzebxyxsvj.supabase.co googleads.g.doubleclick.net ep1.adtrafficquality.google ep2.adtrafficquality.google www.google.com",
+  "lcp": 2796,
+  "lcpEl": "P",
+  "cls": 0.256
+ },
+ {
+  "url": "https://mungge.com/2026-11-21-finance-year-end-tax-card-deduction-2026/",
+  "ttfb": 670,
+  "dcl": 4803,
+  "load": 15479,
+  "fcp": 2100,
+  "requests": 35,
+  "kb": 382,
+  "js": 16,
+  "thirdParty": "www.googletagmanager.com fonts.googleapis.com secure.gravatar.com cdn.jsdelivr.net cdn-reach.hostinger.com",
+  "lcp": 2100,
+  "lcpEl": "H1",
+  "cls": 0.072
+ }
+]

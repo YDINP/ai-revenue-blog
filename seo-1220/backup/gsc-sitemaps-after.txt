@@ -1,0 +1,77 @@
+help_outline
+도움말
+manage_accounts
+사용자 설정
+	
+notifications
+메시지
+12
+
+home
+개요
+lightbulb_2
+유용한 정보
+trending_up
+실적
+keyboard_arrow_down
+search
+URL 검사
+색인생성
+keyboard_arrow_up
+file_copy
+페이지
+account_tree
+Sitemaps
+visibility_off
+삭제
+실험
+keyboard_arrow_up
+speed
+코어 웹 바이탈
+lock
+HTTPS
+개선사항
+keyboard_arrow_up
+layers
+탐색경로
+보안 및 직접 조치
+keyboard_arrow_down
+link_2
+링크
+trophy
+업적
+settings
+설정
+feedback
+의견 제출하기
+info
+Search Console 정보
+개인정보처리방침약관
+Sitemaps
+새 사이트맵 추가
+사이트맵 URL 입력
+제출
+제출된 사이트맵
+
+Sitemap
+	유형
+	제출
+	마지막으로 읽은 날짜
+	상태
+	
+발견된 페이지	
+발견한 동영상	
+https://mungge.com/sitemap.xml	Sitemap 색인	2026. 12. 20.	2026. 12. 20.	성공	0	0	
+https://mungge.com/sitemap-taxonomy-category.xml	Sitemap	2026. 12. 20.	2026. 12. 20.	성공	9	0	
+https://mungge.com/sitemap-post-type-page.xml	Sitemap	2026. 12. 20.	2026. 12. 20.	성공	58	0	
+https://mungge.com/sitemap-post-type-post.xml	Sitemap	2026. 12. 20.	2026. 12. 20.	성공	222	0	
+페이지당 행 수:
+5
+10
+25
+50
+100
+250
+500
+총 4행 중 1~4
+
