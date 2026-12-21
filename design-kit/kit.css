@@ -36,6 +36,7 @@ html.dark .entry-content,html[data-wp-dark-mode-active] .entry-content{--mgk-ink
 .entry-content .mgk-scroll.mgk-scroll :is(th,td):not(#_){padding:11px 14px;border:0;border-bottom:1px solid var(--mgk-line);text-align:left;white-space:nowrap;background:var(--mgk-raise)!important;color:var(--mgk-ink)}
 .entry-content .mgk-scroll.mgk-scroll thead th:not(#_):not(#__){background:var(--mgk-surface)!important;font-weight:800}
 .entry-content .mgk-scroll tr>:first-child{position:sticky;left:0;z-index:1;white-space:normal;min-width:6.5em;max-width:10em;font-weight:700;box-shadow:-2px 0 0 var(--mgk-raise),1px 0 0 var(--mgk-line)}
+.entry-content .mgk-scroll.mgk-scroll tr>:first-child:not(#_):not(#__){white-space:normal;word-break:keep-all;min-width:7.5em;max-width:11em}
 .entry-content .mgk-scroll tbody tr:last-child>*{border-bottom:0}
 .entry-content .mgk-hint{margin:6px 2px 2rem;font-size:.82rem;color:var(--mgk-mut)}
 .entry-content .mgk-nohint{margin-bottom:2rem}
